@@ -43,7 +43,9 @@ export async function checkBuildState(options: CheckOptions = {}): Promise<Check
     ...data.sources,
     ...data.outputs,
     ...data.configs || [],
-    ...(data.lockfile ? [data.lockfile] : []),
+    ...(data.lockfile
+      ? [data.lockfile]
+      : []),
   ]
   const currentHash = computeCompositeHash(allEntries)
   const fresh = changes.length === 0 && currentHash === data.hash
