@@ -92,7 +92,9 @@ describe('hash file serialization', () => {
   const data: StaleGuardData = {
     version: 1,
     hash: 'sha256:composite123',
-    configs: [{ file: 'tsdown.config.ts', hash: 'sha256:config123' }],
+    configs: [
+      { file: 'tsdown.config.ts', hash: 'sha256:config123' },
+    ],
     lockfile: { file: '../../pnpm-lock.yaml', hash: 'sha256:lock123' },
     sources: [
       { file: 'src/index.ts', hash: 'sha256:src123' },
@@ -118,7 +120,9 @@ describe('hash file serialization', () => {
     const minimal: StaleGuardData = {
       version: 1,
       hash: 'sha256:minimal',
-      sources: [{ file: 'src/index.ts', hash: 'sha256:aaa' }],
+      sources: [
+        { file: 'src/index.ts', hash: 'sha256:aaa' },
+      ],
       outputs: [],
     }
     const serialized = serializeHashFile(minimal)

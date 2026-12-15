@@ -95,7 +95,9 @@ export function StaleGuardRecorder(options: StaleGuardRecorderOptions = {}): Tsd
         ...sources,
         ...outputs,
         ...configs,
-        ...(lockfileEntry ? [lockfileEntry] : []),
+        ...(lockfileEntry
+          ? [lockfileEntry]
+          : []),
       ]
       const compositeHash = computeCompositeHash(allEntries)
 

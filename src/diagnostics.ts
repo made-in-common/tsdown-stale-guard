@@ -10,7 +10,9 @@ export const diagnostics = defineDiagnostics({
     },
     TSDSG0002: {
       message: (p: { root: string, changeCount: number }) =>
-        `Build is stale in \`${p.root}\`. ${p.changeCount} file${p.changeCount === 1 ? '' : 's'} changed since last build.`,
+        `Build is stale in \`${p.root}\`. ${p.changeCount} file${p.changeCount === 1
+          ? ''
+          : 's'} changed since last build.`,
       why: 'Source files, config, or dependencies have changed since the last build.',
       fix: 'Run your build script (e.g. `npm run build`) or `tsdown` directly to rebuild the project.',
     },

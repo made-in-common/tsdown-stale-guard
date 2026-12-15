@@ -24,7 +24,9 @@ async function buildFixture(name: string, entry: string[] = ['src/index.ts']) {
     cwd: dir,
     entry: entry.map(e => resolve(dir, e)),
     outDir: resolve(dir, 'dist'),
-    plugins: [StaleGuardRecorder({ root: dir })],
+    plugins: [
+      StaleGuardRecorder({ root: dir }),
+    ],
   })
 }
 
@@ -89,7 +91,9 @@ describe('basic fixture', () => {
       ...data.sources,
       ...data.outputs,
       ...data.configs || [],
-      ...(data.lockfile ? [data.lockfile] : []),
+      ...(data.lockfile
+        ? [data.lockfile]
+        : []),
     ]
     for (const entry of allEntries)
       expect(entry.hash).toMatch(/^sha256:[a-f0-9]{64}$/)
